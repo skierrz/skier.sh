@@ -10,8 +10,22 @@ export interface ProjectItem {
 export interface SocialLink {
   label: string;
   href: string;
-  icon: "github" | "discord" | "youtube" | "x";
+  icon: "globe" | "github" | "discord" | "youtube" | "x";
   hoverAccent: "white" | "purple" | "teal";
+}
+
+export interface FlagshipProject {
+  badge: string;
+  name: string;
+  logoSrc: string;
+  logoAlt: string;
+  tagline: string;
+  description: string;
+  highlights: string[];
+  primaryCtaLabel: string;
+  primaryCtaUrl: string;
+  secondaryCtaLabel: string;
+  secondaryCtaUrl: string;
 }
 
 export interface SiteContent {
@@ -20,9 +34,7 @@ export interface SiteContent {
   title: string;
   description: string;
   disciplines: [string, string, string];
-  statusPill: string;
-  statusHeading: string;
-  statusSubtext: string;
+  flagship: FlagshipProject;
   githubProfileUrl: string;
   githubHandleDisplay: string;
   featuredProjects: ProjectItem[];
@@ -34,14 +46,29 @@ export interface SiteContent {
 export const SITE: SiteContent = {
   domain: "skier.sh",
   handle: "skier",
-  title: "skier.sh - Modding, Systems & Design",
+  title: "skier.sh - 4Glory, Modding & Systems",
   description:
-    "skier - game modding, native Rust systems, and low-level retro tools.",
+    "skier - creator of 4Glory (rollback netplay for Smash 4), Project+ mods, native Rust apps, and retro systems tools.",
   disciplines: ["Modding", "Systems", "Design"],
-  statusPill: "Status: Active",
-  statusHeading: "Building native apps, game mods & low-level tools",
-  statusSubtext:
-    "Pure-Rust desktop audio, Project+ Wii C++ plugins, and handheld homebrew",
+  flagship: {
+    badge: "4glory.gg / Closed Alpha",
+    name: "4Glory",
+    logoSrc: "/assets/4glory-lockup.svg",
+    logoAlt: "4Glory",
+    tagline: "Rollback netplay for Smash 4",
+    description:
+      "Open-source 2-8 player rollback netplay for Super Smash Bros. for Wii U with a native PC runtime, matchmaking, rooms, Elo ranked, 1000 Hz GameCube support, and built-in mod support.",
+    highlights: [
+      "2-8P Rollback",
+      "Native PC Runtime",
+      "Ranked & Rooms",
+      "Mod Support",
+    ],
+    primaryCtaLabel: "Visit 4glory.gg",
+    primaryCtaUrl: "https://4glory.gg",
+    secondaryCtaLabel: "4Glory Discord",
+    secondaryCtaUrl: "https://discord.gg/QTs4UtcBSR",
+  },
   githubProfileUrl: "https://github.com/skierrz",
   githubHandleDisplay: "github.com/skierrz",
   featuredProjects: [
@@ -95,6 +122,12 @@ export const SITE: SiteContent = {
   ],
   socials: [
     {
+      label: "4glory.gg",
+      href: "https://4glory.gg",
+      icon: "globe",
+      hoverAccent: "teal",
+    },
+    {
       label: "GitHub",
       href: "https://github.com/skierrz",
       icon: "github",
@@ -102,7 +135,7 @@ export const SITE: SiteContent = {
     },
     {
       label: "Discord",
-      href: "https://discord.gg/WHNtJd2KAJ",
+      href: "https://discord.gg/QTs4UtcBSR",
       icon: "discord",
       hoverAccent: "purple",
     },

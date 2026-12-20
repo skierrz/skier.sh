@@ -35,15 +35,58 @@
         </div>
 
         <div class="card-perspective" id="card-container">
-          <div class="aero-box" id="aero-card">
-            <div class="aero-orb" id="orb" aria-hidden="true"></div>
-            <div class="content-layer">
-              <div class="status-pill">
-                <span class="status-dot" aria-hidden="true"></span>
-                <span><!--SITE_STATUS_PILL--></span>
+          <div class="aero-box aero-box--flagship" id="aero-card">
+            <div class="aero-orb aero-orb--primary" id="orb" aria-hidden="true"></div>
+            <div class="aero-orb aero-orb--secondary" aria-hidden="true"></div>
+            <div class="content-layer flagship-layer">
+              <div class="status-pill status-pill--cyan">
+                <span class="status-dot status-dot--cyan" aria-hidden="true"></span>
+                <span><!--FLAGSHIP_BADGE--></span>
               </div>
-              <h2 class="status-heading" id="status-display"><!--SITE_STATUS_HEADING--></h2>
-              <p class="status-subtext" id="sub-status"><!--SITE_STATUS_SUBTEXT--></p>
+
+              <a
+                class="flagship-brand-link"
+                href="<!--FLAGSHIP_PRIMARY_URL-->"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="<!--FLAGSHIP_NAME--> website"
+              >
+                <img
+                  class="flagship-lockup"
+                  src="<!--FLAGSHIP_LOGO_SRC-->"
+                  alt="<!--FLAGSHIP_LOGO_ALT-->"
+                  width="320"
+                  height="117"
+                />
+              </a>
+
+              <h2 class="flagship-tagline" id="status-display"><!--FLAGSHIP_TAGLINE--></h2>
+              <p class="flagship-desc" id="sub-status"><!--FLAGSHIP_DESCRIPTION--></p>
+
+              <ul class="flagship-chips" aria-label="4Glory highlights">
+                <!--FLAGSHIP_HIGHLIGHTS-->
+              </ul>
+
+              <div class="flagship-actions">
+                <a
+                  class="cta-btn cta-btn--primary"
+                  href="<!--FLAGSHIP_PRIMARY_URL-->"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span><!--FLAGSHIP_PRIMARY_LABEL--></span>
+                  <!--ICON_ARROW-->
+                </a>
+                <a
+                  class="cta-btn cta-btn--secondary"
+                  href="<!--FLAGSHIP_SECONDARY_URL-->"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <!--ICON_DISCORD-->
+                  <span><!--FLAGSHIP_SECONDARY_LABEL--></span>
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -51,7 +94,7 @@
 
       <section class="projects-section" aria-labelledby="projects-heading">
         <div class="section-bar">
-          <h2 class="section-heading" id="projects-heading">Projects</h2>
+          <h2 class="section-heading" id="projects-heading">Other Projects</h2>
           <a
             class="section-link"
             href="<!--SITE_GITHUB_URL-->"

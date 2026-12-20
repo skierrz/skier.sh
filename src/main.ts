@@ -177,11 +177,13 @@ function initAeroCard(): void {
     }
   });
 
-  cardContainer.addEventListener("mousedown", () => {
+  cardContainer.addEventListener("mousedown", (event: MouseEvent) => {
+    if ((event.target as HTMLElement | null)?.closest("a, button")) return;
     card.style.transform = `rotateX(${lastRotateX}deg) rotateY(${lastRotateY}deg) scale3d(0.99, 0.99, 0.99)`;
   });
 
-  cardContainer.addEventListener("mouseup", () => {
+  cardContainer.addEventListener("mouseup", (event: MouseEvent) => {
+    if ((event.target as HTMLElement | null)?.closest("a, button")) return;
     card.style.transform = `rotateX(${lastRotateX}deg) rotateY(${lastRotateY}deg) scale3d(1.005, 1.005, 1.005)`;
   });
 }
