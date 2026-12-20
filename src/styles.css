@@ -74,16 +74,7 @@ body {
   background: rgba(255, 255, 255, 0.26);
 }
 
-/* Fixed Ambient Background Layers */
-.particle-canvas {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  pointer-events: none;
-}
-
+/* Fixed Ambient Background Layers (matching original grid + particle canvas layering) */
 .grid-bg {
   position: fixed;
   inset: 0;
@@ -93,10 +84,19 @@ body {
   pointer-events: none;
   background-size: 50px 50px;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 26%, black 22%, transparent 82%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 26%, black 22%, transparent 82%);
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  mask-image: radial-gradient(circle at center, black, transparent 80%);
+  -webkit-mask-image: radial-gradient(circle at center, black, transparent 80%);
+}
+
+.particle-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
 }
 
 /* Main Content Shell */
@@ -153,12 +153,12 @@ body {
 
 .gradient-text-anim {
   display: inline-block;
-  background: linear-gradient(90deg, #a78bfa, #2dd4bf, #ffffff, #a78bfa);
+  background: linear-gradient(to right, #a78bfa, #2dd4bf, #ffffff, #a78bfa);
   background-size: 300% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: shine 6s linear infinite;
+  animation: shine 5s linear infinite;
 }
 
 @keyframes shine {
@@ -233,31 +233,31 @@ body {
 
 .aero-orb {
   position: absolute;
-  width: 320px;
-  height: 320px;
-  top: -115px;
-  left: -55px;
+  width: 300px;
+  height: 300px;
+  top: -100px;
+  left: -50px;
   background: radial-gradient(
     circle,
-    rgba(124, 58, 237, 0.58) 0%,
-    rgba(20, 184, 166, 0.38) 58%,
+    rgba(124, 58, 237, 0.6) 0%,
+    rgba(20, 184, 166, 0.4) 60%,
     transparent 100%
   );
-  filter: blur(52px);
-  opacity: 0.36;
+  filter: blur(50px);
+  opacity: 0.35;
   z-index: 0;
   pointer-events: none;
   animation: orbPulse 8s ease-in-out infinite alternate;
-  transition: transform 0.12s ease-out;
+  transition: transform 0.1s ease-out;
 }
 
 @keyframes orbPulse {
   0% {
-    opacity: 0.28;
+    opacity: 0.3;
     scale: 1;
   }
   100% {
-    opacity: 0.48;
+    opacity: 0.5;
     scale: 1.1;
   }
 }
@@ -683,21 +683,13 @@ body {
   }
 }
 
-/* Reduced Motion Support */
+/* Keep scroll smooth while preserving live background and signature effects */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .page-main,
-  .gradient-text-anim,
-  .aero-orb {
+  .page-main {
     animation: none;
-  }
-
-  .aero-box,
-  .project-card,
-  .ext-arrow {
-    transition: none;
   }
 }
