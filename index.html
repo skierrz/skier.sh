@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><!--SITE_TITLE--></title>
+    <meta name="description" content="<!--SITE_DESCRIPTION-->" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta property="og:title" content="<!--SITE_TITLE-->" />
+    <meta property="og:description" content="<!--SITE_DESCRIPTION-->" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://skier.sh" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="<!--SITE_TITLE-->" />
+    <meta name="twitter:description" content="<!--SITE_DESCRIPTION-->" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    />
+  </head>
+  <body>
+    <canvas id="particleCanvas" class="particle-canvas" aria-hidden="true"></canvas>
+    <div class="grid-bg" aria-hidden="true"></div>
+
+    <main class="page-main">
+      <section class="hero" aria-label="Introduction">
+        <div class="hero-header">
+          <h1 class="hero-title">
+            <span class="gradient-text-anim"><!--SITE_HANDLE--></span>
+          </h1>
+          <p class="hero-subtitle"><!--SITE_DISCIPLINES--></p>
+        </div>
+
+        <div class="card-perspective" id="card-container">
+          <div class="aero-box" id="aero-card">
+            <div class="aero-orb" id="orb" aria-hidden="true"></div>
+            <div class="content-layer">
+              <div class="status-pill">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span><!--SITE_STATUS_PILL--></span>
+              </div>
+              <h2 class="status-heading" id="status-display"><!--SITE_STATUS_HEADING--></h2>
+              <p class="status-subtext" id="sub-status"><!--SITE_STATUS_SUBTEXT--></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="projects-section" aria-labelledby="projects-heading">
+        <div class="section-bar">
+          <h2 class="section-heading" id="projects-heading">Projects</h2>
+          <a
+            class="section-link"
+            href="<!--SITE_GITHUB_URL-->"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span><!--SITE_GITHUB_DISPLAY--></span>
+            <!--ICON_ARROW-->
+          </a>
+        </div>
+
+        <div class="featured-grid">
+          <!--SITE_FEATURED_PROJECTS-->
+        </div>
+
+        <div class="project-ledger">
+          <!--SITE_MORE_PROJECTS-->
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <div class="social-row">
+        <!--SITE_SOCIALS-->
+      </div>
+      <p class="copyright"><!--SITE_COPYRIGHT--></p>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

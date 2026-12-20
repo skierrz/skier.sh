@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 - skier.sh</title>
+    <meta name="theme-color" content="#0a0a0a" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    />
+  </head>
+  <body>
+    <canvas id="particleCanvas" class="particle-canvas" aria-hidden="true"></canvas>
+    <div class="grid-bg" aria-hidden="true"></div>
+
+    <main class="page-main page-main--centered">
+      <section class="hero" aria-label="Not Found">
+        <div class="hero-header">
+          <h1 class="hero-title">
+            <span class="gradient-text-anim">404</span>
+          </h1>
+          <p class="hero-subtitle">skier.sh</p>
+        </div>
+
+        <div class="card-perspective" id="card-container">
+          <div class="aero-box" id="aero-card">
+            <div class="aero-orb" id="orb" aria-hidden="true"></div>
+            <div class="content-layer">
+              <div class="status-pill">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>Not Found</span>
+              </div>
+              <h2 class="status-heading">That page does not exist</h2>
+              <p class="status-subtext">Head back to the landing page to browse projects and links.</p>
+              <a class="back-btn" href="/">Return to skier.sh</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <p class="copyright"><!--SITE_COPYRIGHT--></p>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
